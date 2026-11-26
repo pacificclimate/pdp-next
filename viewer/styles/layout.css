@@ -144,12 +144,35 @@
   stroke-width: 1.8;
 }
 
-.btn.selection-metadata-btn {
+.selection-summary-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn.selection-metadata-btn,
+.btn.help-button {
   flex: 0 0 auto;
   align-self: center;
   padding: 5px 12px;
+  min-height: 28px;
   font-size: 11px;
   white-space: nowrap;
+  background: var(--bg-main);
+  color: var(--pcic-blue);
+  border: 1px solid var(--border-subtle);
+}
+
+.btn.selection-metadata-btn:hover,
+.btn.help-button:hover {
+  background: var(--bg-hover);
+  border-color: var(--pcic-accent);
+}
+
+.btn.selection-metadata-btn:focus-visible,
+.btn.help-button:focus-visible {
+  outline: 2px solid var(--pcic-blue);
+  outline-offset: 2px;
 }
 
 .content-wrapper {
