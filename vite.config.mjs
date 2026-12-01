@@ -88,6 +88,7 @@ export default defineConfig(({ mode }) => {
     '/pdp-next/portal-meta/': backendProxy,
     '/pdp-next/thredds/': backendProxy,
     '/pdp-next/ncpartitioner/': backendProxy,
+    '/tiles/': backendProxy,
   };
 
   return {
