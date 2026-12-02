@@ -52,7 +52,7 @@ export const WMS_VERSION = "1.3.0";
 export const NCSS_WARN_TIMESTEPS = 1500;
 export const DEFAULT_PORTAL_ID = "canada_mosaic";
 export const DEFAULT_EEZ_BOUNDARIES_URL =
-  "https://beehive.pacificclimate.org/tiles/eez/eez_boundaries_canada_v12.geojson";
+  "/tiles/eez/eez_boundaries_canada_v12.geojson";
 
 function runtimePortalIds(value) {
   const values = Array.isArray(value) ? value : String(value || "").split(",");
