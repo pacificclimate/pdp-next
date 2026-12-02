@@ -4,6 +4,12 @@ All notable changes to this project are documented here.
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 this project follows [Semantic Versioning](https://semver.org/).
 
+## [1.2.1] - 2026-12-02
+
+### Fixed
+
+- Serve banner and EEZ boundaries from own origin instead of external hosts (#54)
+
 ## [1.2.0] - 2026-11-16
 
 ### Added
