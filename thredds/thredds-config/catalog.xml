@@ -4,15 +4,15 @@
          xmlns:xlink="http://www.w3.org/1999/xlink" >
 
     <service name="all" serviceType="Compound" base="" >
-        <service name="http" serviceType="HTTPServer" base="/thredds/fileServer/" />
-        <service name="odap" serviceType="OpenDAP" base="/thredds/dodsC/" />
-        <service name="ncml" serviceType="NCML" base="/thredds/ncml/"/>
-        <service name="uddc" serviceType="UDDC" base="/thredds/uddc/"/>
-        <service name="iso" serviceType="ISO" base="/thredds/iso/"/>
-        <service name="wcs" serviceType="WCS" base="/thredds/wcs/" />
-        <service name="wms" serviceType="WMS" base="/thredds/wms/" />
-        <service name="ncss" serviceType="NetcdfSubset" base="/thredds/ncss/grid/" />
-        <service name="subsetServer" serviceType="NetcdfSubset" base="/thredds/ncss/grid/" />
+        <service name="http" serviceType="HTTPServer" base="/pdp-next/thredds/fileServer/" />
+        <service name="odap" serviceType="OpenDAP" base="/pdp-next/thredds/dodsC/" />
+        <service name="ncml" serviceType="NCML" base="/pdp-next/thredds/ncml/"/>
+        <service name="uddc" serviceType="UDDC" base="/pdp-next/thredds/uddc/"/>
+        <service name="iso" serviceType="ISO" base="/pdp-next/thredds/iso/"/>
+        <service name="wcs" serviceType="WCS" base="/pdp-next/thredds/wcs/" />
+        <service name="wms" serviceType="WMS" base="/pdp-next/thredds/wms/" />
+        <service name="ncss" serviceType="NetcdfSubset" base="/pdp-next/thredds/ncss/grid/" />
+        <service name="subsetServer" serviceType="NetcdfSubset" base="/pdp-next/thredds/ncss/grid/" />
     </service>
 
     <datasetScan name="data" ID="data" path="data" location="/data">

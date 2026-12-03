@@ -5,12 +5,86 @@ THREDDS-backed, database-free replacement for the Pacific Climate Data Portal (P
 ## Layout
 
 * `scripts/`: operational entrypoints
-* `config/`: shared steward-editable display labels
+* `config/`: shared steward-editable display labels and external text
 * `portal_meta_builder/`: shared metadata parsing and menu-building code
 * `portal-prep/portal-file-patterns/`: source-of-truth file patterns for each portal
 * `portal-meta/`: generated per-portal metadata JSON consumed by the viewer
 * `viewer/`: current frontend/viewer assets
 * `thredds/`: local THREDDS config and support files
+
+## User documentation
+
+The viewer's **?** button beside **Metadata** opens the app guide in a modal;
+its tooltip and accessible label are **How to use**. The same
+guide is available as a standalone page, with a separate guide for bulk access:
+
+* How to use the portal: `docs/how-to.html` beneath the viewer URL
+* Power-user guide: `docs/bulk-downloads.html` beneath the viewer URL
+
+All guide prose, titles, and help button/dialog labels live in
+[`config/external-text.json`](config/external-text.json). This follows the external
+text pattern used by [Plan2Adapt](https://github.com/pacificclimate/plan2adapt-v2/blob/master/public/external-text/default.yaml),
+using JSON to match the display-label sidecar without additional dependencies.
+Keep `version: 1`, the `help` keys, and the `guides.howTo` /
+`guides.bulkDownloads` keys stable; edit their values.
+
+Each guide has a `title` and ordered `blocks`. Supported block types are
+`heading`, `paragraph`, `list`, `code`, `image`, and `note`. Paragraphs, notes,
+and list items accept either a plain string or an array mixing strings with
+`{ "type": "strong", "text": "..." }`, `{ "type": "code", "text": "..." }`,
+and `{ "type": "link", "text": "...", "href": "..." }` spans. Code blocks
+use a `lines` array to keep shell and Python examples readable without escaped
+newlines. Image blocks have `src`, `alt`, and `caption` fields. Relative links
+and images resolve beneath `docs/`.
+
+For example, a new paragraph block can be as simple as:
+
+```json
+{ "type": "paragraph", "text": "Choose a portal before selecting a dataset." }
+```
+
+Use `{{PDP_BASE}}` in guide text, links, or code examples for the running viewer's
+public URL, including its trailing slash. The renderer resolves it from
+`window.location.origin` and Vite's public base path, so production, development,
+and alternate deployments show their own host and path. Shell variables such as
+`${PDP_BASE}` remain literal for users to run.
+
+Text is rendered with DOM text nodes. Apart from that one URL placeholder,
+HTML, Markdown, JavaScript, and template expressions in strings are displayed
+literally; links support HTTP(S) and mailto, and images support HTTP(S).
+
+The viewer uses the external text baked into its image by default. A volume-mounted
+file at `/usr/share/nginx/html/external-text.json` replaces that copy, allowing
+content updates without rebuilding the image.
+
+Local dev and preview serve `config/external-text.json` directly, just like
+`config/display-labels.json`, with `no-store` headers so edits appear after a
+refresh. Standalone HTML shells live in `viewer/docs/`;
+Vite builds them as separate entry points. Screenshots live under
+`viewer/public/docs/images/`. These guides are independent of the historical
+raster documentation. Station API documentation is maintained separately at
+<https://services.pacificclimate.org/portal/docs/>.
+
+Documentation styling follows the web application conventions in
+[`pcic-ui/style-ref`](https://github.com/pacificclimate/pcic-ui/tree/main/style-ref):
+the official PCIC palette, system sans-serif interface stack, and system
+monospace code stack. Shared guide styles and scoped colour/font tokens live in
+`viewer/styles/guide.css`; modal layout lives in `viewer/styles/help.css`.
+The screenshot in `docs/images/subsetting.png` shows the live viewer with BC
+PRISM, a longitude/latitude box of `-128,48,-120,53`, and the download date range
+`2000-01-01` to `2000-12-31`. Refresh it when those controls change.
+
+The bulk guide uses the downloadable standard-library Python 3 helper
+`viewer/public/docs/download-thredds.py` to generate fileServer URLs directly
+from THREDDS XML catalogs and download a reviewed list. It includes macOS/Linux
+and Windows launcher commands; no portal metadata download, GNU shell tools,
+or third-party Python packages are required. `npm test` includes catalog,
+resume, incomplete-transfer, and portable-filename checks for the helper.
+Optional `catalog` filters `--scenario` (`--ssp` alias), `--variable`, `--model`, and `--frequency`
+read known PCIC filename conventions. Repeat values for alternatives; different
+fields are combined with AND. Frequency distinguishes time series from
+climatologies (for example, `annual` versus `annClim`); it does not select dates
+or aggregate data. Files missing a requested field in their filename are excluded.
 
 ## Production Files
 

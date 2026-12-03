@@ -1,0 +1,888 @@
+{
+  "version": 1,
+  "help": {
+    "buttonLabel": "How to use",
+    "dialogTitle": "Portal help",
+    "closeLabel": "Close help"
+  },
+  "guides": {
+    "howTo": {
+      "title": "How to use the PCIC Data Portal",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Explore gridded climate data on the map, then download a NetCDF file for your selected area and time range. Each download uses one selected dataset."
+        },
+        {
+          "type": "heading",
+          "text": "1. Choose a dataset"
+        },
+        {
+          "type": "paragraph",
+          "text": [
+            "In ",
+            {
+              "type": "strong",
+              "text": "Dataset Selection"
+            },
+            ", choose a ",
+            {
+              "type": "strong",
+              "text": "Portal"
+            },
+            " and follow the menu to a dataset. The choices depend on the portal: they may include a period, frequency, scenario, model, run, or variable. The header shows your current selection, variable, and displayed time."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": [
+            "Open ",
+            {
+              "type": "strong",
+              "text": "Metadata"
+            },
+            " beside the selection to check the dataset description, variable units, time coverage, and calendar. You can save this information as Markdown, JSON, or NcML (XML). Check the source dataset's attribution and terms before using or redistributing data."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "2. Explore the map and time"
+        },
+        {
+          "type": "paragraph",
+          "text": [
+            "Drag to pan and use the zoom controls or mouse wheel to zoom. Use ",
+            {
+              "type": "strong",
+              "text": "Climate Layer Opacity"
+            },
+            " to see the basemap through the climate layer."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": [
+            {
+              "type": "strong",
+              "text": "Map Settings"
+            },
+            " controls the style, palette, display CRS, and colour scale. Use ",
+            {
+              "type": "strong",
+              "text": "Apply Scale"
+            },
+            " after editing the scale values. These settings change the map's appearance; downloads retain the dataset's grid and values. Read the legend together with the units in Metadata."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": [
+            "In ",
+            {
+              "type": "strong",
+              "text": "Time Selection"
+            },
+            ", use First, Last, the arrows, the slider, or the date picker to choose the time shown on the map. Available dates follow the dataset's calendar and frequency. Some datasets show periods or climatologies rather than individual days."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "3. Select the download area"
+        },
+        {
+          "type": "paragraph",
+          "text": [
+            "In ",
+            {
+              "type": "strong",
+              "text": "Subsetting → Spatial"
+            },
+            ", choose:"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "type": "strong",
+                "text": "Whole domain:"
+              },
+              " the dataset's full spatial coverage."
+            ],
+            [
+              {
+                "type": "strong",
+                "text": "Current viewport:"
+              },
+              " the rectangular map extent, limited to where it overlaps the dataset."
+            ],
+            [
+              {
+                "type": "strong",
+                "text": "Draw bbox:"
+              },
+              " click one corner on the map, then click the opposite corner to finish the rectangle. Drag a corner to resize it or drag inside to move it."
+            ],
+            [
+              {
+                "type": "strong",
+                "text": "Point:"
+              },
+              " click a location to select a grid cell. The result represents that cell, rather than an interpolated station observation."
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": [
+            "After drawing a box or placing a point, you can choose ",
+            {
+              "type": "strong",
+              "text": "Edit coordinates"
+            },
+            ", enter coordinates in that CRS, and click ",
+            {
+              "type": "strong",
+              "text": "Apply"
+            },
+            ". Longitude/latitude coordinates are in degrees; the listed projected CRSs use metres. Use ",
+            {
+              "type": "strong",
+              "text": "Clear drawing"
+            },
+            " to remove a drawn selection. Selections must overlap the dataset."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "4. Select the download time and download"
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "type": "strong",
+                "text": "Full time range:"
+              },
+              " all available times. This is the default, even when the map shows one time step."
+            ],
+            [
+              {
+                "type": "strong",
+                "text": "Current slider time:"
+              },
+              " only the time currently shown on the map."
+            ],
+            [
+              {
+                "type": "strong",
+                "text": "Date range:"
+              },
+              " enter Start and End dates, or use the date pickers. Use the dataset's calendar and available coverage. A year can be entered as ",
+              {
+                "type": "code",
+                "text": "YYYY"
+              },
+              "; a date as ",
+              {
+                "type": "code",
+                "text": "YYYY-MM-DD"
+              },
+              "."
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": [
+            "Click ",
+            {
+              "type": "strong",
+              "text": "Download subset"
+            },
+            ". Whole domain with Full time range downloads the original file, which may contain additional variables. Other selections generate a NetCDF subset for the selected variable and its coordinates. Selecting a point with Full time range gives a cell time series."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Large subsets can take several minutes. Subset-generation jobs may queue before processing; the status message shows queue position when available and progress as the job runs. Keep the page open and watch that message; click it to see the Activity history. A large time selection may offer a faster full-time download for the same area. If the app displays a newest-to-oldest notice, check the downloaded NetCDF time coordinate before analysis."
+        },
+        {
+          "type": "image",
+          "src": "images/subsetting.png",
+          "alt": "BC PRISM with a rectangular selection on the map and Subsetting controls showing a 2000 date range, Draw bbox, and editable longitude and latitude bounds.",
+          "caption": "Example: download a rectangle for the year 2000. The map still displays its selected 1950 time step; the download uses the Date range below. Open the image to see the controls at full size."
+        },
+        {
+          "type": "heading",
+          "text": "Sharing a view"
+        },
+        {
+          "type": "paragraph",
+          "text": "Copy the browser address to share the current view and selection. The link opens the viewer; it does not start a data download."
+        },
+        {
+          "type": "heading",
+          "text": "Bulk downloads"
+        },
+        {
+          "type": "paragraph",
+          "text": [
+            "For many files, follow the ",
+            {
+              "type": "link",
+              "text": "power-user guide to THREDDS bulk downloads",
+              "href": "bulk-downloads.html"
+            },
+            ". For weather station observations, use the separate ",
+            {
+              "type": "link",
+              "text": "Station Data and API documentation",
+              "href": "https://services.pacificclimate.org/portal/docs/"
+            },
+            "."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": [
+            "Guide links open in a new tab when used from portal help. You can also open this ",
+            {
+              "type": "link",
+              "text": "guide as a standalone page",
+              "href": "how-to.html"
+            },
+            "."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "If something goes wrong"
+        },
+        {
+          "type": "paragraph",
+          "text": [
+            "Check that a dataset is selected, your area intersects its coverage, and the requested dates fall within its calendar and time range. Try a smaller subset if generation fails. To report a problem, include the browser URL, dataset name, spatial and time choices, and the error from Activity in an ",
+            {
+              "type": "link",
+              "text": "issue report",
+              "href": "https://github.com/pacificclimate/pdp-next/issues"
+            },
+            "."
+          ]
+        }
+      ]
+    },
+    "bulkDownloads": {
+      "title": "Power-user guide: THREDDS bulk downloads",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": [
+            {
+              "type": "link",
+              "text": "How to use the portal",
+              "href": "how-to.html"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Generate a list of full-file download URLs directly from a THREDDS XML catalog, then download the files sequentially. The same Python 3 helper works on macOS, Linux, and Windows using only the standard library. No portal metadata download or extra Python packages are needed."
+        },
+        {
+          "type": "note",
+          "text": "Original climate files can be many gigabytes each. Check your selection, disk space, and transfer time before downloading. Each file includes its full spatial domain, time range, and all stored variables. Map colours, display CRS, and drawn selections do not change these files."
+        },
+        {
+          "type": "heading",
+          "text": "1. Choose a THREDDS catalog"
+        },
+        {
+          "type": "paragraph",
+          "text": [
+            "Browse the ",
+            {
+              "type": "link",
+              "text": "THREDDS data catalog",
+              "href": "{{PDP_BASE}}thredds/catalog/data/catalog.html"
+            },
+            ", open the collection you need, and use its catalog.xml URL. The example below uses MBCn. To use another collection, replace that URL with its catalog.xml URL. Inspect the catalog and dataset attributes to check variables, units, model, scenario, run, frequency, coverage, calendar, and attribution."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": [
+            {
+              "type": "link",
+              "text": "MBCn catalog (browser view)",
+              "href": "{{PDP_BASE}}thredds/catalog/data/mbcn/catalog.html"
+            },
+            " · ",
+            {
+              "type": "link",
+              "text": "MBCn catalog (XML)",
+              "href": "{{PDP_BASE}}thredds/catalog/data/mbcn/catalog.xml"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "2. Save the helper and generate urls.txt"
+        },
+        {
+          "type": "paragraph",
+          "text": [
+            "Save the ",
+            {
+              "type": "link",
+              "text": "Python helper script",
+              "href": "download-thredds.py"
+            },
+            " as ",
+            {
+              "type": "code",
+              "text": "download-thredds.py"
+            },
+            " in a working folder. You need Python 3 installed. On macOS/Linux, run ",
+            {
+              "type": "code",
+              "text": "python3 --version"
+            },
+            "; on Windows, run ",
+            {
+              "type": "code",
+              "text": "py --version"
+            },
+            " in PowerShell to check. If Python is missing, install Python 3 from ",
+            {
+              "type": "link",
+              "text": "python.org",
+              "href": "https://www.python.org/downloads/"
+            },
+            " or your operating system’s package manager. No pip install step is needed."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Open a terminal in the folder where you saved the helper. On macOS or Linux:"
+        },
+        {
+          "type": "code",
+          "lines": [
+            "python3 download-thredds.py catalog \"{{PDP_BASE}}thredds/catalog/data/mbcn/catalog.xml\" --output urls.txt"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "On Windows, use PowerShell:"
+        },
+        {
+          "type": "code",
+          "lines": [
+            "py download-thredds.py catalog \"{{PDP_BASE}}thredds/catalog/data/mbcn/catalog.xml\" --output urls.txt"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": [
+            "If your Windows installation provides ",
+            {
+              "type": "code",
+              "text": "python"
+            },
+            " instead of ",
+            {
+              "type": "code",
+              "text": "py"
+            },
+            ", use that command in the examples. The helper writes ",
+            {
+              "type": "code",
+              "text": "urls.txt"
+            },
+            " itself, avoiding shell differences in text-file encoding."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": [
+            "The helper lists original NetCDF files ending in ",
+            {
+              "type": "code",
+              "text": ".nc"
+            },
+            " or ",
+            {
+              "type": "code",
+              "text": ".nc4"
+            },
+            " using the catalog’s ",
+            {
+              "type": "code",
+              "text": "urlPath"
+            },
+            " entries. It removes duplicate URLs. Add ",
+            {
+              "type": "code",
+              "text": "--recursive"
+            },
+            " to include referenced child catalogs on the same server. NcML and server-side datasetScan definitions are reported rather than treated as downloadable data files; use a generated client catalog for listing files, and the app for metadata."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": [
+            "Open ",
+            {
+              "type": "code",
+              "text": "urls.txt"
+            },
+            " in a text editor and review the selection before downloading. Keep only the files you need, one URL per line. Blank lines and comments starting with ",
+            {
+              "type": "code",
+              "text": "#"
+            },
+            " are ignored. Creating the list does not download climate files."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Filter the catalog extract"
+        },
+        {
+          "type": "paragraph",
+          "text": [
+            "Add ",
+            {
+              "type": "code",
+              "text": "--scenario"
+            },
+            ", ",
+            {
+              "type": "code",
+              "text": "--variable"
+            },
+            ", ",
+            {
+              "type": "code",
+              "text": "--model"
+            },
+            ", and ",
+            {
+              "type": "code",
+              "text": "--frequency"
+            },
+            " to the catalog command to select the files you need. All filters are optional. Repeat a filter to allow multiple values; different filters must all match. Names match exactly, ignoring case. All matching ensemble runs are included."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "For example, extract daily precipitation from ACCESS-CM2 under SSP2-4.5. On Windows, replace python3 with py:"
+        },
+        {
+          "type": "code",
+          "lines": [
+            "python3 download-thredds.py catalog \"{{PDP_BASE}}thredds/catalog/data/mbcn/catalog.xml\" --scenario ssp245 --variable pr --model ACCESS-CM2 --frequency daily --output urls.txt"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "For a seasonal climatology from Canada Mosaic:"
+        },
+        {
+          "type": "code",
+          "lines": [
+            "python3 download-thredds.py catalog \"{{PDP_BASE}}thredds/catalog/data/canada_mosaic/catalog.xml\" --variable tas --frequency seasClim --output urls.txt"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "type": "code",
+                "text": "--scenario"
+              },
+              " accepts historical, ssp126, ssp245, ssp370, ssp585, rcp26, rcp45, and rcp85 where available. --ssp remains an alias. Files containing historical+SSP or historical+RCP data match either scenario and retain the complete file."
+            ],
+            [
+              {
+                "type": "code",
+                "text": "--variable"
+              },
+              " accepts climate codes pr, tas, tasmax, tasmin, and wind. The aliases ppt → pr, tmax → tasmax, and tmin → tasmin are recognized. VICGL codes are BASEFLOW, EVAP, GLAC_AREA, GLAC_MBAL, GLAC_OUTFLOW, PET_NATVEG, PREC, RAINF, RUNOFF, SNOW_MELT, SOIL_MOIST_TOT, SWE, and TRANSP_VEG. Codes are case insensitive, with underscores preserved; PREC is distinct from pr. Multi-variable files match any requested variable."
+            ],
+            [
+              {
+                "type": "code",
+                "text": "--model"
+              },
+              " accepts a complete model or observation-source name. Examples include ACCESS-CM2, CanESM5, and VICGL’s ACCESS1-0. Observation-source identifiers include PRISM, ANUSPLIN_CDA_v2012.1, TPS_NWNA_v1, and PCIC_BLEND_v1; ANUSPLIN, PNWNAmet, and PCIC-Blend are also recognized aliases. VICGL’s historical observation-forced baseline uses PNWNAmet."
+            ],
+            [
+              {
+                "type": "code",
+                "text": "--frequency"
+              },
+              " selects temporal frequency or aggregation: day (daily), mon (monthly), annual, seas (seasonal), annClim (annual climatology), monClim (monthly climatology), or seasClim (seasonal climatology). PRISM aClimMean and mClimMean names are recognized."
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "For VICGL daily soil moisture forced by ACCESS1-0 under RCP4.5:"
+        },
+        {
+          "type": "code",
+          "lines": [
+            "python3 download-thredds.py catalog \"{{PDP_BASE}}thredds/catalog/data/vicgl/catalog.xml\" --scenario rcp45 --variable SOIL_MOIST_TOT --model ACCESS1-0 --frequency daily --output urls.txt"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Daily files are available in the downscaled-scenario, gridded-daily, and VICGL collections. PRISM has monthly time series plus annual and monthly climatologies. Canada Mosaic has annual, monthly, and seasonal climatologies. Use day/daily, mon/monthly, annClim, monClim, or seasClim for those products; PRISM aClim/aClimMean and mClim/mClimMean are aliases for annClim and monClim."
+        },
+        {
+          "type": "paragraph",
+          "text": [
+            "Frequency is not a date-range filter. ",
+            {
+              "type": "code",
+              "text": "annual"
+            },
+            " selects annual time-series files; ",
+            {
+              "type": "code",
+              "text": "annClim"
+            },
+            " selects climatological annual averages. To include both, repeat the option: ",
+            {
+              "type": "code",
+              "text": "--frequency annual --frequency annClim"
+            },
+            "."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Filters read known PCIC filename conventions from the catalog, without fetching portal metadata or opening every NetCDF file. Files whose names do not identify a requested field are excluded. Check the generated list against the catalog, especially for older naming conventions. Leave filters off to list all NetCDF files in the chosen catalog."
+        },
+        {
+          "type": "paragraph",
+          "text": "These filters select complete source files. They do not convert daily data to monthly or annual data, trim dates, or remove other variables. Use the viewer’s Subsetting controls or a suitable data-processing tool for those operations."
+        },
+        {
+          "type": "heading",
+          "text": "3. Download the reviewed list"
+        },
+        {
+          "type": "paragraph",
+          "text": "On macOS or Linux:"
+        },
+        {
+          "type": "code",
+          "lines": [
+            "python3 download-thredds.py download urls.txt"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "On Windows:"
+        },
+        {
+          "type": "code",
+          "lines": [
+            "py download-thredds.py download urls.txt"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": [
+            "Files are saved in the current working directory using the original filename. To keep different models or collections organized, use separate folders by adding ",
+            {
+              "type": "code",
+              "text": "--directory ACCESS-CM2"
+            },
+            ". The folder is created if needed. The helper prints the destination path and downloads one file at a time. If different URLs in the list have the same filename, it reports the collision before downloading; use separate destination folders for those files."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": [
+            "Re-run the same download command after an interruption. Completed files are skipped; unfinished transfers are kept as ",
+            {
+              "type": "code",
+              "text": ".part"
+            },
+            " files and resumed when the server supports byte ranges. If the server ignores a resume request, the helper restarts that file. Resume assumes the source has not changed. To retrieve a replaced source, remove its local completed and partial copies first."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Timeouts, temporary server errors, and incomplete transfers are retried automatically, up to three attempts with increasing waits. The helper reports total size when available and byte or percentage progress about every five seconds while data arrives. If all attempts fail, it stops with a nonzero exit status and retains partial files. Check the error, connection, and disk space, then rerun. Press Ctrl+C to interrupt; rerun the same command to resume. A complete partial file is finalized automatically when the server confirms its size."
+        },
+        {
+          "type": "paragraph",
+          "text": [
+            "Keep ",
+            {
+              "type": "code",
+              "text": "urls.txt"
+            },
+            " with your analysis to record the files selected. Confirm downloads completed before analysis and inspect their variables, coordinates, missing values, units, and calendar in your NetCDF software. Follow the dataset’s attribution and terms of use. If you only need a small area or a few times, use a subset instead of downloading entire files."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Subsets and remote access"
+        },
+        {
+          "type": "paragraph",
+          "text": [
+            "For spatial or temporal subsets, start with the app’s ",
+            {
+              "type": "strong",
+              "text": "Subsetting"
+            },
+            " controls and ",
+            {
+              "type": "strong",
+              "text": "Download subset"
+            },
+            ". Subset generation supports queued server jobs, queue-position updates when available, and progress reporting. Keep the page open while the job runs. This is the recommended route for larger or time-consuming subsets; see ",
+            {
+              "type": "link",
+              "text": "How to use the portal",
+              "href": "how-to.html"
+            },
+            "."
+          ]
+        },
+        {
+          "type": "note",
+          "text": "NCSS has restrictive limits on output size. We encourage using the app’s Subsetting menu for subset downloads; it supports queued requests and progress reporting."
+        },
+        {
+          "type": "paragraph",
+          "text": [
+            "For advanced clients, ",
+            {
+              "type": "code",
+              "text": "[PDP_BASE]"
+            },
+            " below means ",
+            {
+              "type": "code",
+              "text": "{{PDP_BASE}}"
+            },
+            ". The following optional curl example is for a macOS/Linux shell; the catalog and bulk-download helper above works across all three platforms."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": [
+            "The viewer's ",
+            {
+              "type": "strong",
+              "text": "Download subset"
+            },
+            " action uses HTTPServer for Whole domain with Full time range, and ncpartitioner for other selections. The services below are separate THREDDS interfaces. Availability and dataset compatibility should be checked in the catalog before making requests."
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "type": "strong",
+                "text": "HTTPServer:"
+              },
+              " ",
+              {
+                "type": "code",
+                "text": "[PDP_BASE]thredds/fileServer/[urlPath]"
+              },
+              " returns the original file. Use this for full-file bulk downloads."
+            ],
+            [
+              {
+                "type": "strong",
+                "text": "NcML:"
+              },
+              " ",
+              {
+                "type": "code",
+                "text": "[PDP_BASE]thredds/ncml/[urlPath]"
+              },
+              " describes the dataset as XML. The viewer's Metadata dialog links to it."
+            ],
+            [
+              {
+                "type": "strong",
+                "text": "OPeNDAP:"
+              },
+              " ",
+              {
+                "type": "code",
+                "text": "[PDP_BASE]thredds/dodsC/[urlPath]"
+              },
+              " supports compatible remote-data clients. Append ",
+              {
+                "type": "code",
+                "text": ".dds"
+              },
+              " for structure or ",
+              {
+                "type": "code",
+                "text": ".das"
+              },
+              " for attributes. Dimension order, zero-based indices, and time coordinates must be inspected before making index-based selections."
+            ],
+            [
+              {
+                "type": "strong",
+                "text": "NCSS:"
+              },
+              " ",
+              {
+                "type": "code",
+                "text": "[PDP_BASE]thredds/ncss/grid/[urlPath]"
+              },
+              " can subset compatible grids by variable, geographic bounds, and time. It is a separate service from the viewer's ncpartitioner workflow."
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "For a small programmatic NCSS request within the configured service limit, replace the dataset path, variable, dates, and bounds with values verified for your dataset. Bounds below are longitude/latitude in degrees, regardless of the viewer’s map CRS:"
+        },
+        {
+          "type": "code",
+          "lines": [
+            "export PDP_BASE='{{PDP_BASE}}'",
+            "export DATASET_PATH='data/prism/REPLACE_WITH_FILENAME.nc'",
+            "curl --fail --location --get \\",
+            "  \"${PDP_BASE}thredds/ncss/grid/${DATASET_PATH}\" \\",
+            "  --data-urlencode 'var=pr' \\",
+            "  --data-urlencode 'west=-124' --data-urlencode 'east=-123' \\",
+            "  --data-urlencode 'south=49' --data-urlencode 'north=50' \\",
+            "  --data-urlencode 'time_start=2000-01-01T00:00:00Z' \\",
+            "  --data-urlencode 'time_end=2000-12-31T23:59:59Z' \\",
+            "  --data-urlencode 'accept=netCDF4' \\",
+            "  --output subset.nc"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": [
+            "Variable names are case sensitive. Explicitly specify a time range or ",
+            {
+              "type": "code",
+              "text": "time=all"
+            },
+            "; omitting time does not mean all times. Use dates valid for the dataset's calendar, and test small requests before expanding. Grid NCSS requests return NetCDF; CSV support is associated with grid-as-point requests. See the ",
+            {
+              "type": "link",
+              "text": "Unidata NCSS grid reference",
+              "href": "https://docs.unidata.ucar.edu/tds/current/userguide/ncss_grid.html"
+            },
+            " for parameters, defaults, and formats."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Downloaded units, grid coordinates, missing values, time order, and nonstandard calendars require interpretation in your analysis software. Display palettes and unit labels are not a promise of numeric unit conversion in downloaded files."
+        },
+        {
+          "type": "heading",
+          "text": "Moving from the legacy portal"
+        },
+        {
+          "type": "paragraph",
+          "text": [
+            "Historical raster instructions described Pydap URLs, ",
+            {
+              "type": "code",
+              "text": "catalog/catalog.json"
+            },
+            " listings, and suffixes such as ",
+            {
+              "type": "code",
+              "text": ".nc.csv"
+            },
+            ". For current bulk access, discover datasets in the THREDDS catalog and download their fileServer URLs. Rediscover current collection and dataset paths; changing a hostname in an old URL is insufficient. The current viewer downloads NetCDF rather than offering the legacy output-format selector."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": [
+            "Station observations use a separate service. Follow the ",
+            {
+              "type": "link",
+              "text": "Station Data and API documentation",
+              "href": "https://services.pacificclimate.org/portal/docs/"
+            },
+            " for those endpoints."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Troubleshooting"
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "type": "strong",
+                "text": "404:"
+              },
+              " confirm the public prefix, collection path, and exact ",
+              {
+                "type": "code",
+                "text": "urlPath"
+              },
+              ". Regenerate the URL list from the current THREDDS catalog if files have changed."
+            ],
+            [
+              {
+                "type": "strong",
+                "text": "HTML instead of NetCDF:"
+              },
+              " check the HTTP status and URL. A catalog page is for browsing; use a fileServer URL for a file transfer."
+            ],
+            [
+              {
+                "type": "strong",
+                "text": "NCSS rejection or timeout:"
+              },
+              " check the service size limit, variable names, calendar, time coverage, and bounds. Reduce the request, use the app’s queued Subsetting workflow, or download the original file and subset it locally."
+            ],
+            [
+              {
+                "type": "strong",
+                "text": "Interrupted download:"
+              },
+              " check disk space and rerun the helper’s download command. Avoid resuming against a replaced source file."
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": [
+            "For help, ",
+            {
+              "type": "link",
+              "text": "report an issue",
+              "href": "https://github.com/pacificclimate/pdp-next/issues"
+            },
+            " with the dataset path, request URL, HTTP status, and error message."
+          ]
+        }
+      ]
+    }
+  }
+}
