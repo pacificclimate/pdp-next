@@ -62,8 +62,7 @@ Local dev and preview serve `config/external-text.json` directly, just like
 refresh. Standalone HTML shells live in `viewer/docs/`;
 Vite builds them as separate entry points. Screenshots live under
 `viewer/public/docs/images/`. These guides are independent of the historical
-raster documentation. Station API documentation is maintained separately at
-<https://services.pacificclimate.org/portal/docs/>.
+raster documentation.
 
 Documentation styling follows the web application conventions in
 [`pcic-ui/style-ref`](https://github.com/pacificclimate/pcic-ui/tree/main/style-ref):

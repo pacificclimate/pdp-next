@@ -61,6 +61,10 @@
         },
         {
           "type": "paragraph",
+          "text": "Move the pointer over the map to see its coordinates in the current map CRS in the lower-right corner. Pause over a location to see the grid cell value for the selected variable and time, with units when available. Cells without a value show No data."
+        },
+        {
+          "type": "paragraph",
           "text": [
             {
               "type": "strong",
@@ -236,19 +240,13 @@
               "text": "power-user guide to THREDDS bulk downloads",
               "href": "bulk-downloads.html"
             },
-            ". For weather station observations, use the separate ",
-            {
-              "type": "link",
-              "text": "Station Data and API documentation",
-              "href": "https://services.pacificclimate.org/portal/docs/"
-            },
             "."
           ]
         },
         {
           "type": "paragraph",
           "text": [
-            "Guide links open in a new tab when used from portal help. You can also open this ",
+            "Linked guide pages open in a new tab when used from portal help. You can also open this ",
             {
               "type": "link",
               "text": "guide as a standalone page",
@@ -264,13 +262,13 @@
         {
           "type": "paragraph",
           "text": [
-            "Check that a dataset is selected, your area intersects its coverage, and the requested dates fall within its calendar and time range. Try a smaller subset if generation fails. To report a problem, include the browser URL, dataset name, spatial and time choices, and the error from Activity in an ",
+            "Check that you’ve selected a dataset, your area overlaps its coverage, and your dates are valid for its calendar and time range. If the download fails, try a smaller subset. If you still need help, ",
             {
               "type": "link",
-              "text": "issue report",
-              "href": "https://github.com/pacificclimate/pdp-next/issues"
+              "text": "email PCIC Support",
+              "href": "mailto:pcicsupport@uvic.ca"
             },
-            "."
+            " with the URL from your browser, the dataset name, the area and dates you selected, and any error message from Activity."
           ]
         }
       ]
@@ -817,18 +815,6 @@
           ]
         },
         {
-          "type": "paragraph",
-          "text": [
-            "Station observations use a separate service. Follow the ",
-            {
-              "type": "link",
-              "text": "Station Data and API documentation",
-              "href": "https://services.pacificclimate.org/portal/docs/"
-            },
-            " for those endpoints."
-          ]
-        },
-        {
           "type": "heading",
           "text": "Troubleshooting"
         },
@@ -876,8 +862,8 @@
             "For help, ",
             {
               "type": "link",
-              "text": "report an issue",
-              "href": "https://github.com/pacificclimate/pdp-next/issues"
+              "text": "email PCIC Support",
+              "href": "mailto:pcicsupport@uvic.ca"
             },
             " with the dataset path, request URL, HTTP status, and error message."
           ]
