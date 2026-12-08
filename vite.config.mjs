@@ -1,30 +1,45 @@
 import { defineConfig, loadEnv } from 'vite';
 import { readFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
 
-function localDisplayLabelsPlugin(base) {
-  const labelsPath = new URL('./config/display-labels.json', import.meta.url);
-  const labelsUrl = `${base}portal-meta/display-labels.json`;
+function localContentSidecarsPlugin(base) {
+  const externalTextPath = new URL('./config/external-text.json', import.meta.url);
+  const sources = new Map([
+    [`${base}portal-meta/display-labels.json`, {
+      path: new URL('./config/display-labels.json', import.meta.url),
+      type: 'application/json',
+    }],
+    [`${base}external-text.json`, { path: externalTextPath, type: 'application/json' }],
+  ]);
   const serveLabels = async (request, response, next) => {
-    if (request.url?.split('?')[0] !== labelsUrl) return next();
+    const source = sources.get(request.url?.split('?')[0]);
+    if (!source) return next();
     try {
-      const labels = await readFile(labelsPath, 'utf8');
+      const labels = await readFile(source.path, 'utf8');
       response.writeHead(200, {
         'cache-control': 'no-store',
-        'content-type': 'application/json; charset=utf-8',
+        'content-type': `${source.type}; charset=utf-8`,
       });
       response.end(request.method === 'HEAD' ? undefined : labels);
     } catch (error) {
       response.writeHead(500, { 'content-type': 'text/plain; charset=utf-8' });
-      response.end(`Could not load local display labels: ${error.message}`);
+      response.end(`Could not load local content sidecar: ${error.message}`);
     }
   };
   return {
-    name: 'local-display-labels',
+    name: 'local-content-sidecars',
     configureServer(server) {
       server.middlewares.use(serveLabels);
     },
     configurePreviewServer(server) {
       server.middlewares.use(serveLabels);
+    },
+    async generateBundle() {
+      this.emitFile({
+        type: 'asset',
+        fileName: 'external-text.json',
+        source: await readFile(externalTextPath, 'utf8'),
+      });
     },
   };
 }
@@ -96,7 +111,7 @@ export default defineConfig(({ mode }) => {
     base,
     plugins: [
       runtimeConfigPlugin(base, runtimeConfigSource(environment)),
-      localDisplayLabelsPlugin(base),
+      localContentSidecarsPlugin(base),
     ],
     server: {
       host,
@@ -113,6 +128,13 @@ export default defineConfig(({ mode }) => {
     build: {
       outDir: '../dist',
       emptyOutDir: true,
+      rollupOptions: {
+        input: {
+          viewer: fileURLToPath(new URL('./viewer/index.html', import.meta.url)),
+          howTo: fileURLToPath(new URL('./viewer/docs/how-to.html', import.meta.url)),
+          bulkDownloads: fileURLToPath(new URL('./viewer/docs/bulk-downloads.html', import.meta.url)),
+        },
+      },
     },
     test: {
       include: ['../test/**/*.test.mjs'],

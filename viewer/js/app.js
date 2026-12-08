@@ -1,6 +1,7 @@
 import { getDrawnSelection } from './subsetting/selection.js';
 import "ol/ol.css";
 import "../viewer.css";
+import { initHelpGuide } from './help.js';
 import proj4 from "proj4";
 import { ol } from "./core/openlayers.js";
 import {
@@ -76,6 +77,8 @@ import {
 } from "./core/dom.js";
 
 ("use strict");
+
+initHelpGuide();
 
 const requestedPortalId = readPortalId();
 const resolvedPortalId = requestedPortalId || readDefaultPortalId();

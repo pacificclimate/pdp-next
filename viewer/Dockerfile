@@ -4,6 +4,7 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY vite.config.mjs ./
+COPY config/external-text.json ./config/external-text.json
 COPY viewer ./viewer
 RUN npm run build
 

@@ -32,7 +32,10 @@
               <span class="selection-summary-label">Time</span>
               <span class="selection-summary-value" id="timeInfo">—</span>
             </div>
-            <button class="btn btn-secondary selection-metadata-btn" id="metadataBtn" type="button" title="View metadata for the selected file">Metadata</button>
+            <div class="selection-summary-actions">
+              <button class="btn btn-secondary selection-metadata-btn" id="metadataBtn" type="button" title="View metadata for the selected file">Metadata</button>
+              <button class="btn btn-secondary help-button" id="helpBtn" type="button" title="How to use" aria-label="How to use" aria-haspopup="dialog" aria-controls="helpDialog"><span aria-hidden="true">?</span></button>
+            </div>
           </section>
         </div>
       </div>
@@ -260,6 +263,16 @@
       </span>
     </footer>
   </div>
+
+  <dialog id="helpDialog" class="help-dialog" aria-labelledby="helpDialogTitle">
+    <div class="help-dialog-header">
+      <h2 id="helpDialogTitle">Portal help</h2>
+      <form method="dialog">
+        <button class="metadata-dialog-close" type="submit" aria-label="Close help" autofocus>×</button>
+      </form>
+    </div>
+    <div id="helpContent" class="portal-guide help-dialog-content"></div>
+  </dialog>
 
   <dialog id="largeSubsetDialog" class="choice-dialog">
     <form method="dialog" class="choice-dialog-card">

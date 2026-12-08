@@ -1,7 +1,15 @@
 FROM unidata/thredds-docker:5.9
 
+# Tomcat uses # in the application directory name for a nested context.
+RUN mv "$CATALINA_HOME/webapps/thredds" "$CATALINA_HOME/webapps/pdp-next#thredds" \
+    && sed -i 's|path="/thredds"|path="/pdp-next/thredds"|' \
+        "$CATALINA_HOME/webapps/pdp-next#thredds/META-INF/context.xml"
+
 # Bake in a minimal, generic catalog.
 # Mount /data/* volumes at runtime.
 COPY thredds-config/catalog.xml /usr/local/tomcat/content/thredds/catalog.xml
 COPY thredds-config/threddsConfig.xml /usr/local/tomcat/content/thredds/threddsConfig.xml
 
+
+HEALTHCHECK --interval=10s --timeout=3s \
+    CMD curl --fail http://localhost:8080/pdp-next/thredds/catalog/catalog.html || exit 1
