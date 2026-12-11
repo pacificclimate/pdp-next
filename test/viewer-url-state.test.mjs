@@ -6,9 +6,21 @@ globalThis.window = {
   location: { href: 'http://localhost/pdp-next/' },
 };
 
-const { buildViewerUrl, readViewerUrlState } = await import('../viewer/js/core/config.js');
+const { buildPortalUrl, buildViewerUrl, readViewerUrlState } = await import('../viewer/js/core/config.js');
 const { reprojectViewState } = await import('../viewer/js/map/controller.js');
 const { ol } = await import('../viewer/js/core/openlayers.js');
+
+test('keeps label inspection during product navigation and viewer URL updates', () => {
+  const href = 'http://localhost/pdp-next/?portal=prism&labelKeys=1&dataset=old.nc';
+  const productUrl = new URL(buildPortalUrl('gridded_daily', href));
+  assert.equal(productUrl.searchParams.get('labelKeys'), '1');
+  assert.equal(productUrl.searchParams.get('portal'), 'gridded_daily');
+  assert.equal(productUrl.searchParams.has('dataset'), false);
+
+  const viewUrl = new URL(buildViewerUrl('gridded_daily', { dataset: 'daily.nc' }, productUrl.href));
+  assert.equal(viewUrl.searchParams.get('labelKeys'), '1');
+  assert.equal(viewUrl.searchParams.get('dataset'), 'daily.nc');
+});
 
 test('preserves a projected viewport extent in the selected CRS', () => {
   const href = buildViewerUrl('mbcn', {

@@ -25,22 +25,17 @@
               "type": "strong",
               "text": "Dataset Selection"
             },
-            ", choose a ",
-            {
-              "type": "strong",
-              "text": "Data category"
-            },
-            " and then a ",
+            ", open the ",
             {
               "type": "strong",
               "text": "Product"
             },
-            ". For example, choose Daily gridded meteorological datasets, then PNWNAmet (1945–2012), then a variable. Other products may ask you to choose a period, frequency, scenario, model, or run. The header shows your current selection, variable, and displayed time."
+            " picker. Products are grouped under Historical climate data and Future climate and hydrologic data. For example, select PNWNAmet (1945–2012) under Daily gridded meteorological datasets, then choose a variable. Other products may ask you to choose a period, frequency, scenario, model, or run. The header shows your current selection, variable, and displayed time."
           ]
         },
         {
           "type": "paragraph",
-          "text": "Use the external-link icon next to the selected category to open its PCIC landing page in a new tab. Open the Data category picker to find links for the other categories."
+          "text": "Use the external-link icon next to the selected product to open its category’s PCIC landing page in a new tab. Open the Product picker to find links beside the other category headings."
         },
         {
           "type": "paragraph",

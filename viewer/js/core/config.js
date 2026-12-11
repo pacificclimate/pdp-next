@@ -52,31 +52,47 @@ const LANDING_PAGE_ROOT = "https://www.uvic.ca/pcic/data-analysis-tools/data-por
 export const DATA_CATEGORIES = [
   {
     id: "daily",
+    section: "Historical climate data",
     label: "Daily gridded meteorological datasets",
     href: `${LANDING_PAGE_ROOT}daily-gridded-meteorology/index.php`,
     portals: ["gridded_daily"],
   },
   {
     id: "climatologies",
+    section: "Historical climate data",
     label: "Fine-scale gridded monthly climatologies",
     href: `${LANDING_PAGE_ROOT}finescale-gridded-climatologies/index.php`,
     portals: ["prism", "canada_mosaic"],
   },
   {
     id: "hydrology",
+    section: "Future climate and hydrologic data",
     label: "Hydrologic model output (gridded)",
     href: `${LANDING_PAGE_ROOT}hydrology-gridded/index.php`,
     portals: ["vicgl"],
   },
   {
     id: "scenarios",
+    section: "Future climate and hydrologic data",
     label: "Statistically downscaled climate scenarios",
     href: `${LANDING_PAGE_ROOT}statistically-downscaled-scenarios/index.php`,
     portals: ["bccaqv2_u5", "bccaqv2_u6", "mbcn", "canesm5_u6", "canesm5_m6"],
   },
 ];
 
+const PRODUCT_CRS_OVERRIDES = {
+  TPS_NWNA_v1: "EPSG:3005",
+};
+
+export function defaultCrsForProduct(portal, productId = portal.id) {
+  if (Object.hasOwn(PRODUCT_CRS_OVERRIDES, productId)) {
+    return PRODUCT_CRS_OVERRIDES[productId];
+  }
+  return portal.defaultCrs;
+}
+
 export const PORTAL_PARAM_KEY = "portal";
+const LABEL_KEYS_PARAM = "labelKeys";
 export const WMS_VERSION = "1.3.0";
 export const NCSS_WARN_TIMESTEPS = 1500;
 export const DEFAULT_PORTAL_ID = "canada_mosaic";
@@ -114,7 +130,7 @@ export const DEFAULT_VARIABLE_LABELS = {};
 let displayLabels = null;
 
 function labelInspectionEnabled() {
-  return new URLSearchParams(window.location.search).get("labelKeys") === "1";
+  return new URLSearchParams(window.location.search).get(LABEL_KEYS_PARAM) === "1";
 }
 
 function displayedLabel(key, value) {
@@ -227,9 +243,11 @@ export function readPortalId() {
 export function buildPortalUrl(portalId, href = window.location.href) {
   const id = normalizePortalId(portalId);
   const url = new URL(href);
+  const inspectLabels = url.searchParams.get(LABEL_KEYS_PARAM) === "1";
   url.pathname = url.pathname.replace(/\/portal(?:=|\/)[^/]+\/?$/i, "/");
   url.search = "";
   if (id) url.searchParams.set(PORTAL_PARAM_KEY, id);
+  if (inspectLabels) url.searchParams.set(LABEL_KEYS_PARAM, "1");
   return url.toString();
 }
 
@@ -256,6 +274,7 @@ export function readViewerUrlState(href = window.location.href) {
 
   return {
     selection: readSelectionParams(params),
+    source: params.get("source"),
     dataset: String(params.get("dataset") || "").trim() || null,
     variable: String(params.get("variable") || "").trim() || null,
     view,

@@ -2,12 +2,12 @@ import {
   DATA_CATEGORIES,
   ENABLED_PORTALS,
   buildPortalUrl,
-  buildViewerUrl,
   defaultVariableLabel,
   menuDisplayLabel,
   portalTitle,
 } from '../core/config.js';
 
+const DAILY_PORTAL_ID = 'gridded_daily';
 const DAILY_SOURCE_ORDER = ['ANUSPLIN_CDA_v2012.1', 'TPS_NWNA_v1', 'PCIC_BLEND_v1'];
 
 function setActiveMenuItem(el) {
@@ -28,12 +28,14 @@ function setActiveMenuItem(el) {
 export function createMenuController({
   portal,
   initialDatasetUrlPath,
+  initialSource,
   initialVariable,
   ui,
   services,
-  loadDatasetFromUrlPath
+  loadDatasetFromUrlPath,
+  onProductSelected,
 }) {
-  const { datasetMenu, dataCategoryPicker, productSelect } = ui;
+  const { datasetMenu, productPicker } = ui;
   const { fetchJson, setStatus } = services;
   const enabledIds = new Set([...ENABLED_PORTALS.map(({ id }) => id), portal.id]);
   const categories = DATA_CATEGORIES.map((category) => ({
@@ -41,87 +43,117 @@ export function createMenuController({
     portals: category.portals.filter((id) => enabledIds.has(id)),
   })).filter((category) => category.portals.length);
   const activeCategory = categories.find((category) => category.portals.includes(portal.id));
-  let productUrls = new Map();
-  let activeProductId;
+  const trigger = productPicker.querySelector('summary');
+  const options = productPicker.querySelector('.product-picker-options');
+  const currentLink = productPicker.nextElementSibling;
+  let activeProductId = portal.id;
 
-  function setOptions(select, choices, value) {
-    select.replaceChildren(...choices.map(({ id, label }) => {
-      const option = document.createElement('option');
-      option.value = id;
-      option.textContent = label;
-      return option;
-    }));
-    select.value = value;
-    select.disabled = choices.length <= 1;
+  function setLandingLink(link, category) {
+    const label = `${category.label} landing page (opens in a new tab)`;
+    link.href = category.href;
+    link.setAttribute('aria-label', label);
+    link.title = label;
   }
 
-  function setProducts(products, activeProduct) {
-    activeProductId = activeProduct;
-    productUrls = new Map(products.map(({ id, url }) => [id, url]));
-    setOptions(productSelect, products, activeProduct);
-  }
-
-  function populateCategoryPicker() {
-    const trigger = dataCategoryPicker.querySelector('summary');
-    const options = dataCategoryPicker.querySelector('ul');
-    const row = dataCategoryPicker.querySelector('template').content.firstElementChild;
-    const currentLink = dataCategoryPicker.nextElementSibling;
-    trigger.querySelector('#dataCategoryValue').textContent = activeCategory.label;
-    function setLandingLink(link, category) {
-      const linkLabel = `${category.label} landing page (opens in a new tab)`;
-      link.href = category.href;
-      link.setAttribute('aria-label', linkLabel);
-      link.title = linkLabel;
+  function setActiveProduct(product) {
+    activeProductId = product.id;
+    trigger.querySelector('#productPickerValue').textContent = product.label;
+    for (const button of options.querySelectorAll('[data-product-id]')) {
+      if (button.dataset.productId === product.id) {
+        button.setAttribute('aria-current', 'true');
+      } else {
+        button.removeAttribute('aria-current');
+      }
     }
-    setLandingLink(currentLink, activeCategory);
+    onProductSelected(product);
+  }
 
-    options.replaceChildren(...categories.map((category) => {
-      const item = row.cloneNode(true);
-      const selectButton = item.querySelector('button');
+  function createProductOption({ id, label, url }) {
+    const row = document.createElement('li');
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = label;
+    button.dataset.productId = id;
+    button.disabled = !url;
+    button.addEventListener('click', () => {
+      closePicker();
+      if (id !== activeProductId) window.location.assign(url);
+    });
+    row.appendChild(button);
+    return row;
+  }
+
+  function renderProductOptions(dailySources = DAILY_SOURCE_ORDER) {
+    const sections = new Map();
+    for (const category of categories) {
+      if (!sections.has(category.section)) {
+        const section = document.createElement('section');
+        const title = document.createElement('h3');
+        title.textContent = category.section;
+        section.appendChild(title);
+        sections.set(category.section, section);
+      }
+
+      const group = document.createElement('section');
+      const header = document.createElement('div');
+      header.className = 'product-picker-category-heading';
+      const title = document.createElement('h4');
+      title.textContent = category.label;
       const landingLink = currentLink.cloneNode(true);
       landingLink.classList.remove('category-current-link');
       setLandingLink(landingLink, category);
-      item.appendChild(landingLink);
-      selectButton.textContent = category.label;
-      if (category === activeCategory) selectButton.setAttribute('aria-current', 'true');
-      selectButton.addEventListener('click', () => {
-        dataCategoryPicker.open = false;
-        trigger.focus();
-        if (category !== activeCategory) window.location.assign(buildPortalUrl(category.portals[0]));
-      });
-      return item;
-    }));
-    dataCategoryPicker.addEventListener('keydown', (event) => {
-      if (event.key !== 'Escape' || !dataCategoryPicker.open) return;
-      event.preventDefault();
-      event.stopPropagation();
-      dataCategoryPicker.open = false;
-      trigger.focus();
-    });
-    dataCategoryPicker.addEventListener('focusout', (event) => {
-      if (event.relatedTarget && !dataCategoryPicker.contains(event.relatedTarget)) {
-        dataCategoryPicker.open = false;
-      }
-    });
-    document.addEventListener('pointerdown', (event) => {
-      if (!dataCategoryPicker.contains(event.target)) dataCategoryPicker.open = false;
-    });
+      header.append(title, landingLink);
 
-    if (portal.id !== 'gridded_daily') {
-      setProducts(activeCategory.portals.map((id) => ({
-        id, label: portalTitle(id), url: buildPortalUrl(id),
-      })), portal.id);
+      const products = document.createElement('ul');
+      if (category.portals.includes(DAILY_PORTAL_ID)) {
+        for (const id of dailySources) {
+          const url = new URL(buildPortalUrl(DAILY_PORTAL_ID));
+          url.searchParams.set('source', id);
+          const label = menuDisplayLabel(DAILY_PORTAL_ID, 'source', id);
+          products.appendChild(createProductOption({ id, label, url: url.href }));
+        }
+      } else {
+        for (const id of category.portals) {
+          products.appendChild(createProductOption({ id, label: portalTitle(id), url: buildPortalUrl(id) }));
+        }
+      }
+      if (category.id === 'hydrology') {
+        products.appendChild(createProductOption({
+          id: 'vicgl_cmip6',
+          label: 'VIC-GL-CMIP6 (coming soon)',
+        }));
+      }
+      group.append(header, products);
+      sections.get(category.section).appendChild(group);
     }
+    options.replaceChildren(...sections.values());
   }
 
-  productSelect.addEventListener('change', () => {
-    if (productSelect.value === activeProductId) return;
-    const url = productUrls.get(productSelect.value);
-    if (url) {
-      // Keep the displayed selection in sync if the browser restores this page.
-      productSelect.value = activeProductId;
-      window.location.assign(url);
+  function closePicker() {
+    productPicker.open = false;
+    trigger.focus();
+  }
+
+  function populateProductPicker() {
+    setLandingLink(currentLink, activeCategory);
+    trigger.querySelector('#productPickerCategory').textContent = activeCategory.label;
+    renderProductOptions();
+    setActiveProduct({ id: portal.id, label: portalTitle(portal.id) });
+  }
+
+  productPicker.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !productPicker.open) return;
+    event.preventDefault();
+    event.stopPropagation();
+    closePicker();
+  });
+  productPicker.addEventListener('focusout', (event) => {
+    if (event.relatedTarget && !productPicker.contains(event.relatedTarget)) {
+      productPicker.open = false;
     }
+  });
+  document.addEventListener('pointerdown', (event) => {
+    if (!productPicker.contains(event.target)) productPicker.open = false;
   });
 
   function createMenuHeaderLi(label) {
@@ -234,7 +266,7 @@ export function createMenuController({
 
     let topLabels = Object.keys(menuTree).sort((a, b) => a.localeCompare(b));
     let defaultSelection = null;
-    const hasDailySources = portal.id === 'gridded_daily' && menuOrder[0] === 'source';
+    const hasDailySources = portal.id === DAILY_PORTAL_ID && menuOrder[0] === 'source';
     if (hasDailySources) {
       const sourceIds = [...new Set([...DAILY_SOURCE_ORDER, ...topLabels])];
       const products = [];
@@ -247,13 +279,15 @@ export function createMenuController({
         products.push({
           id,
           label: menuDisplayLabel(portal.id, 'source', id),
-          url: buildViewerUrl(portal.id, { dataset: first.urlPath }),
           selection: linked || first,
         });
       }
-      const activeProduct = products.find(({ selection }) => selection.urlPath === initialDatasetUrlPath) || products[0];
-      setProducts(products, activeProduct?.id);
+      const activeProduct = products.find(({ selection }) => selection.urlPath === initialDatasetUrlPath)
+        || products.find(({ id }) => id === initialSource)
+        || products[0];
+      renderProductOptions(products.map(({ id }) => id));
       if (activeProduct) {
+        setActiveProduct(activeProduct);
         topLabels = [activeProduct.id];
         defaultSelection = activeProduct.selection;
       }
@@ -352,6 +386,6 @@ export function createMenuController({
 
   return {
     renderMenuForGroup,
-    populateCategoryPicker,
+    populateProductPicker,
   };
 }

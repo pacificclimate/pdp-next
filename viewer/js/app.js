@@ -11,6 +11,7 @@ import {
   DEFAULT_CANADA_BBOX_4326,
   buildDefaultPortalConfig,
   buildViewerUrl,
+  defaultCrsForProduct,
   readPortalId,
   readDefaultPortalId,
   readViewerUrlState,
@@ -54,8 +55,7 @@ import {
   legendMin,
   legendMax,
   viewerTitleElement,
-  dataCategoryPicker,
-  productSelect,
+  productPicker,
   datasetMenu,
   crsSelect,
   subsetTimeModeFull,
@@ -128,10 +128,9 @@ const state = {
   },
 };
 
-function updateViewerTitle() {
-  if (!viewerTitleElement) return;
-  viewerTitleElement.textContent = portal.title || portal.id;
-  document.title = portal.title || portal.id;
+function updateViewerTitle(title = portal.title || portal.id) {
+  if (viewerTitleElement) viewerTitleElement.textContent = title;
+  document.title = title;
 }
 
 async function fetchText(url) {
@@ -250,6 +249,14 @@ const {
 
 const refreshInfoPanel = () =>
   updateInfoPanel(datasetName, variableInfo, timeInfo, selectionVariableIcon);
+
+function applyViewerProjection(productId) {
+  const linkedCrs = initialUrlState.crs;
+  const crs = linkedCrs && ol.proj.get(linkedCrs)
+    ? linkedCrs
+    : defaultCrsForProduct(portal, productId);
+  if (setMapProjection(crs)) crsSelect.value = getCurrentCrs();
+}
 
 let initialViewerStatePending = true;
 let viewerUrlReady = false;
@@ -404,20 +411,25 @@ const {
 const menuController = createMenuController({
   portal,
   initialDatasetUrlPath: initialUrlState.dataset,
+  initialSource: initialUrlState.source,
   initialVariable: initialUrlState.variable,
   ui: {
     datasetMenu,
-    dataCategoryPicker,
-    productSelect,
+    productPicker,
   },
   services: {
     fetchJson,
     setStatus,
   },
   loadDatasetFromUrlPath,
+  onProductSelected({ id, label }) {
+    updateViewerTitle(label);
+    // Product metadata can arrive after a user has already chosen a projection.
+    if (getCurrentCrs() === defaultCrsForProduct(portal)) applyViewerProjection(id);
+  },
 });
 
-const { renderMenuForGroup, populateCategoryPicker } = menuController;
+const { renderMenuForGroup, populateProductPicker } = menuController;
 
 let subsettingControllerPromise = null;
 
@@ -553,12 +565,9 @@ async function initializeViewer() {
   }
   portal.title = buildDefaultPortalConfig(portal.id).title;
   updateViewerTitle();
-  populateCategoryPicker();
   populateCrsSelect(CRS_OPTIONS);
-  if (initialUrlState.crs && ol.proj.get(initialUrlState.crs)) {
-    setMapProjection(initialUrlState.crs);
-    crsSelect.value = getCurrentCrs();
-  }
+  applyViewerProjection();
+  populateProductPicker();
   if (!initialUrlState.view) {
     fitMapToBbox4326(DEFAULT_CANADA_BBOX_4326);
   }
