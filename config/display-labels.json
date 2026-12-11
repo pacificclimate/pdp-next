@@ -16,15 +16,15 @@
       "div-RdBu": "Diverging Red → Blue", "div-RdBu-inv": "Diverging Blue → Red"
     },
     "portalTitles": {
-      "gridded_daily": "Daily Gridded Meteorological Datasets",
+      "gridded_daily": "Daily gridded meteorological datasets",
       "prism": "BC PRISM",
-      "canada_mosaic": "Canada Mosaic",
-      "vicgl": "Gridded Hydrologic Model Output (VICGL)",
-      "bccaqv2_u5": "CanDCS-U5 (BCCAQv2 CMIP5)",
-      "bccaqv2_u6": "CanDCS-U6 (BCCAQv2 CMIP6)",
-      "mbcn": "Canadian Downscaled Climate Scenarios (MBCn)",
-      "canesm5_u6": "CanESM5 (Univariate)",
-      "canesm5_m6": "CanESM5 (Multivariate)"
+      "canada_mosaic": "Canada Climate Mosaic",
+      "vicgl": "VIC-GL-CMIP5",
+      "bccaqv2_u5": "CanDCS-U5 (BCCAQv2-CMIP5)",
+      "bccaqv2_u6": "CanDCS-U6 (BCCAQv2-CMIP6)",
+      "mbcn": "CanDCS-M6 (MBCn-CMIP6)",
+      "canesm5_u6": "CanESM5-U6 (BCCAQv2)",
+      "canesm5_m6": "CanESM5-M6 (MBCn)"
     },
     "defaultVariableLabels": {
       "pr": "Total Precipitation",
@@ -61,9 +61,9 @@
     "gridded_daily": {
       "headings": { "source": "Dataset", "variable": "Variable" },
       "source": {
-        "ANUSPLIN_CDA_v2012.1": "NRCANmet 2012",
-        "TPS_NWNA_v1": "PNWNAmet 2015",
-        "PCIC_BLEND_v1": "PCIC Blend 2021"
+        "ANUSPLIN_CDA_v2012.1": "NRCANmet V1 (1950–2012)",
+        "TPS_NWNA_v1": "PNWNAmet (1945–2012)",
+        "PCIC_BLEND_v1": "PCIC-Blend (1950–2012)"
       },
       "variable": {
         "tasmax": "Maximum Temperature", "tmax": "Maximum Temperature",

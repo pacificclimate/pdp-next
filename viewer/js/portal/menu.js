@@ -1,9 +1,14 @@
 import {
+  DATA_CATEGORIES,
   ENABLED_PORTALS,
+  buildPortalUrl,
+  buildViewerUrl,
   defaultVariableLabel,
   menuDisplayLabel,
   portalTitle,
 } from '../core/config.js';
+
+const DAILY_SOURCE_ORDER = ['ANUSPLIN_CDA_v2012.1', 'TPS_NWNA_v1', 'PCIC_BLEND_v1'];
 
 function setActiveMenuItem(el) {
   document.querySelectorAll('.variable-item').forEach((i) => i.classList.remove('active'));
@@ -28,8 +33,97 @@ export function createMenuController({
   services,
   loadDatasetFromUrlPath
 }) {
-  const { datasetMenu, portalSelect } = ui;
+  const { datasetMenu, dataCategoryPicker, productSelect } = ui;
   const { fetchJson, setStatus } = services;
+  const enabledIds = new Set([...ENABLED_PORTALS.map(({ id }) => id), portal.id]);
+  const categories = DATA_CATEGORIES.map((category) => ({
+    ...category,
+    portals: category.portals.filter((id) => enabledIds.has(id)),
+  })).filter((category) => category.portals.length);
+  const activeCategory = categories.find((category) => category.portals.includes(portal.id));
+  let productUrls = new Map();
+  let activeProductId;
+
+  function setOptions(select, choices, value) {
+    select.replaceChildren(...choices.map(({ id, label }) => {
+      const option = document.createElement('option');
+      option.value = id;
+      option.textContent = label;
+      return option;
+    }));
+    select.value = value;
+    select.disabled = choices.length <= 1;
+  }
+
+  function setProducts(products, activeProduct) {
+    activeProductId = activeProduct;
+    productUrls = new Map(products.map(({ id, url }) => [id, url]));
+    setOptions(productSelect, products, activeProduct);
+  }
+
+  function populateCategoryPicker() {
+    const trigger = dataCategoryPicker.querySelector('summary');
+    const options = dataCategoryPicker.querySelector('ul');
+    const row = dataCategoryPicker.querySelector('template').content.firstElementChild;
+    const currentLink = dataCategoryPicker.nextElementSibling;
+    trigger.querySelector('#dataCategoryValue').textContent = activeCategory.label;
+    function setLandingLink(link, category) {
+      const linkLabel = `${category.label} landing page (opens in a new tab)`;
+      link.href = category.href;
+      link.setAttribute('aria-label', linkLabel);
+      link.title = linkLabel;
+    }
+    setLandingLink(currentLink, activeCategory);
+
+    options.replaceChildren(...categories.map((category) => {
+      const item = row.cloneNode(true);
+      const selectButton = item.querySelector('button');
+      const landingLink = currentLink.cloneNode(true);
+      landingLink.classList.remove('category-current-link');
+      setLandingLink(landingLink, category);
+      item.appendChild(landingLink);
+      selectButton.textContent = category.label;
+      if (category === activeCategory) selectButton.setAttribute('aria-current', 'true');
+      selectButton.addEventListener('click', () => {
+        dataCategoryPicker.open = false;
+        trigger.focus();
+        if (category !== activeCategory) window.location.assign(buildPortalUrl(category.portals[0]));
+      });
+      return item;
+    }));
+    dataCategoryPicker.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !dataCategoryPicker.open) return;
+      event.preventDefault();
+      event.stopPropagation();
+      dataCategoryPicker.open = false;
+      trigger.focus();
+    });
+    dataCategoryPicker.addEventListener('focusout', (event) => {
+      if (event.relatedTarget && !dataCategoryPicker.contains(event.relatedTarget)) {
+        dataCategoryPicker.open = false;
+      }
+    });
+    document.addEventListener('pointerdown', (event) => {
+      if (!dataCategoryPicker.contains(event.target)) dataCategoryPicker.open = false;
+    });
+
+    if (portal.id !== 'gridded_daily') {
+      setProducts(activeCategory.portals.map((id) => ({
+        id, label: portalTitle(id), url: buildPortalUrl(id),
+      })), portal.id);
+    }
+  }
+
+  productSelect.addEventListener('change', () => {
+    if (productSelect.value === activeProductId) return;
+    const url = productUrls.get(productSelect.value);
+    if (url) {
+      // Keep the displayed selection in sync if the browser restores this page.
+      productSelect.value = activeProductId;
+      window.location.assign(url);
+    }
+  });
+
   function createMenuHeaderLi(label) {
     const item = document.createElement('li');
     item.className = 'menu-item';
@@ -118,26 +212,53 @@ export function createMenuController({
         selectDataset(element, entry, basename, selectionLabel);
       });
     }
-    let defaultSelection = null;
-    const topLabels = Object.keys(menuTree).sort((a, b) => a.localeCompare(b));
-    if (topLabels.length) {
-      const walk = (node, path = []) => {
-        if (defaultSelection) return;
-        if (Array.isArray(node)) {
-          const basename = String(node[0] || '').trim();
+    function findMenuFile(node, path, matches) {
+      if (Array.isArray(node)) {
+        const basenames = node.map((basename) => String(basename || '').trim())
+          .sort((a, b) => a.localeCompare(b));
+        for (const basename of basenames) {
           const entry = basenameIndex.get(basename);
-          if (entry?.thredds?.urlPath) defaultSelection = { entry, path };
-          return;
+          if (entry?.thredds?.urlPath && matches(entry.thredds.urlPath)) {
+            return { path, urlPath: entry.thredds.urlPath };
+          }
         }
-        if (!node || typeof node !== 'object') return;
-        const labels = Object.keys(node).sort((a, b) => a.localeCompare(b));
-        for (const label of labels) {
-          walk(node[label], [...path, label]);
-          if (defaultSelection) return;
-        }
-      };
-      walk(menuTree[topLabels[0]], [topLabels[0]]);
+        return null;
+      }
+      if (!node || typeof node !== 'object') return null;
+      for (const label of Object.keys(node).sort((a, b) => a.localeCompare(b))) {
+        const match = findMenuFile(node[label], [...path, label], matches);
+        if (match) return match;
+      }
+      return null;
     }
+
+    let topLabels = Object.keys(menuTree).sort((a, b) => a.localeCompare(b));
+    let defaultSelection = null;
+    const hasDailySources = portal.id === 'gridded_daily' && menuOrder[0] === 'source';
+    if (hasDailySources) {
+      const sourceIds = [...new Set([...DAILY_SOURCE_ORDER, ...topLabels])];
+      const products = [];
+      for (const id of sourceIds) {
+        const first = findMenuFile(menuTree[id], [id], () => true);
+        if (!first) continue;
+        const linked = initialDatasetUrlPath && findMenuFile(
+          menuTree[id], [id], (urlPath) => urlPath === initialDatasetUrlPath,
+        );
+        products.push({
+          id,
+          label: menuDisplayLabel(portal.id, 'source', id),
+          url: buildViewerUrl(portal.id, { dataset: first.urlPath }),
+          selection: linked || first,
+        });
+      }
+      const activeProduct = products.find(({ selection }) => selection.urlPath === initialDatasetUrlPath) || products[0];
+      setProducts(products, activeProduct?.id);
+      if (activeProduct) {
+        topLabels = [activeProduct.id];
+        defaultSelection = activeProduct.selection;
+      }
+    }
+    defaultSelection ||= findMenuFile(menuTree[topLabels[0]], [topLabels[0]], () => true);
 
     const openPath = new Set();
     if (defaultSelection?.path?.length) {
@@ -199,7 +320,15 @@ export function createMenuController({
       Object.keys(nodeValue).sort((a, b) => a.localeCompare(b)).forEach((childLabel) => renderNode(childLabel, nodeValue[childLabel], children, pathNow));
     }
 
-    topLabels.forEach((label) => renderNode(label, menuTree[label], datasetMenu));
+    if (defaultSelection && hasDailySources) {
+      const [source] = topLabels;
+      const variables = menuTree[source];
+      Object.keys(variables).sort((a, b) => a.localeCompare(b)).forEach((label) => {
+        renderNode(label, variables[label], datasetMenu, [source]);
+      });
+    } else {
+      topLabels.forEach((label) => renderNode(label, menuTree[label], datasetMenu));
+    }
     const initialSelection = selectableItems.find(
       ({ entry }) => entry.thredds.urlPath === initialDatasetUrlPath,
     ) || selectableItems[0];
@@ -221,20 +350,8 @@ export function createMenuController({
     setStatus('Ready')
   }
 
-  function populatePortalSelect() {
-    portalSelect.innerHTML = '';
-    const ids = Array.from(new Set([...ENABLED_PORTALS.map((p) => p.id), portal.id])).filter(Boolean);
-    ids.forEach((id) => {
-      const opt = document.createElement('option');
-      opt.value = id;
-      opt.textContent = portalTitle(id);
-      portalSelect.appendChild(opt);
-    });
-    portalSelect.value = portal.id;
-  }
-
   return {
     renderMenuForGroup,
-    populatePortalSelect
+    populateCategoryPicker,
   };
 }

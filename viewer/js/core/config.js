@@ -3,7 +3,7 @@ export const KNOWN_PORTALS = [
   {
     id: "gridded_daily",
     mount: "gridded_daily",
-    defaultCrs: "EPSG:4326",
+    defaultCrs: "EPSG:3978",
   },
   {
     id: "prism",
@@ -23,12 +23,12 @@ export const KNOWN_PORTALS = [
   {
     id: "bccaqv2_u5",
     mount: "bccaqv2_u5",
-    defaultCrs: "EPSG:4326",
+    defaultCrs: "EPSG:3978",
   },
   {
     id: "bccaqv2_u6",
     mount: "bccaqv2_u6",
-    defaultCrs: "EPSG:4326",
+    defaultCrs: "EPSG:3978",
   },
   {
     id: "mbcn",
@@ -38,12 +38,41 @@ export const KNOWN_PORTALS = [
   {
     id: "canesm5_u6",
     mount: "bccaqv2/canesm5",
-    defaultCrs: "EPSG:4326",
+    defaultCrs: "EPSG:3978",
   },
   {
     id: "canesm5_m6",
     mount: "mbcn/canesm5_10",
     defaultCrs: "EPSG:3978",
+  },
+];
+
+const LANDING_PAGE_ROOT = "https://www.uvic.ca/pcic/data-analysis-tools/data-portal/";
+
+export const DATA_CATEGORIES = [
+  {
+    id: "daily",
+    label: "Daily gridded meteorological datasets",
+    href: `${LANDING_PAGE_ROOT}daily-gridded-meteorology/index.php`,
+    portals: ["gridded_daily"],
+  },
+  {
+    id: "climatologies",
+    label: "Fine-scale gridded monthly climatologies",
+    href: `${LANDING_PAGE_ROOT}finescale-gridded-climatologies/index.php`,
+    portals: ["prism", "canada_mosaic"],
+  },
+  {
+    id: "hydrology",
+    label: "Hydrologic model output (gridded)",
+    href: `${LANDING_PAGE_ROOT}hydrology-gridded/index.php`,
+    portals: ["vicgl"],
+  },
+  {
+    id: "scenarios",
+    label: "Statistically downscaled climate scenarios",
+    href: `${LANDING_PAGE_ROOT}statistically-downscaled-scenarios/index.php`,
+    portals: ["bccaqv2_u5", "bccaqv2_u6", "mbcn", "canesm5_u6", "canesm5_m6"],
   },
 ];
 

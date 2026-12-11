@@ -83,9 +83,30 @@
         <!-- Dataset Selection -->
         <div class="panel-section">
           <h2 class="section-title">Dataset Selection</h2>
-          <div class="ensemble-selector">
-            <label for="ensembleSelect">Portal</label>
-            <select id="ensembleSelect" class="format-select"></select>
+          <div class="dataset-selector">
+            <span id="dataCategoryLabel" class="dataset-selector-label">Data category</span>
+            <div class="data-category-field">
+              <details id="dataCategoryPicker" class="data-category-picker">
+                <summary class="format-select" aria-labelledby="dataCategoryLabel dataCategoryValue">
+                  <span id="dataCategoryValue"></span>
+                </summary>
+                <ul class="data-category-options"></ul>
+                <template>
+                  <li class="data-category-option">
+                    <button type="button"></button>
+                  </li>
+                </template>
+              </details>
+              <a class="category-landing-link category-current-link" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 5h6v6M19 5l-8 8M10 5H5v14h14v-5"/></svg>
+              </a>
+            </div>
+          </div>
+          <div class="dataset-selector">
+            <label for="productSelect">Product</label>
+            <div class="product-select-field">
+              <select id="productSelect" class="format-select" disabled></select>
+            </div>
           </div>
           <ul class="menu-tree" id="datasetMenu"></ul>
         </div>

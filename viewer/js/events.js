@@ -1,4 +1,3 @@
-import { buildPortalUrl } from './core/config.js';
 import { logMinForScaleSwitch } from './map/controller.js';
 import { createMetadataDialogController } from './metadata.js';
 import {
@@ -21,7 +20,6 @@ import {
   scaleType,
   scaleMin,
   paletteSelect,
-  portalSelect,
   metadataBtn,
   metadataDialog,
   metadataSummary,
@@ -38,7 +36,6 @@ import {
 
 export function wireEvents({
   state,
-  activePortalId,
   // time
   getSubsetTimeMode,
   getSelectedTimeIndex,
@@ -292,12 +289,6 @@ export function wireEvents({
   paletteSelect.addEventListener('change', () => {
     updateMap();
     viewerStateChanged();
-  });
-
-  portalSelect.addEventListener('change', (e) => {
-    const next = String(e.target.value || '').trim().toLowerCase();
-    if (!next || next === activePortalId) return;
-    window.location.assign(buildPortalUrl(next));
   });
 
   metadataBtn.addEventListener('click', () => {

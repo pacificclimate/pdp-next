@@ -54,7 +54,8 @@ import {
   legendMin,
   legendMax,
   viewerTitleElement,
-  portalSelect,
+  dataCategoryPicker,
+  productSelect,
   datasetMenu,
   crsSelect,
   subsetTimeModeFull,
@@ -406,7 +407,8 @@ const menuController = createMenuController({
   initialVariable: initialUrlState.variable,
   ui: {
     datasetMenu,
-    portalSelect,
+    dataCategoryPicker,
+    productSelect,
   },
   services: {
     fetchJson,
@@ -415,7 +417,7 @@ const menuController = createMenuController({
   loadDatasetFromUrlPath,
 });
 
-const { renderMenuForGroup, populatePortalSelect } = menuController;
+const { renderMenuForGroup, populateCategoryPicker } = menuController;
 
 let subsettingControllerPromise = null;
 
@@ -517,7 +519,6 @@ async function setActiveGroup(groupId) {
 
 wireEvents({
   state,
-  activePortalId: resolvedPortalId,
   getSubsetTimeMode,
   getSelectedTimeIndex,
   getSelectedTimeLabel,
@@ -552,7 +553,7 @@ async function initializeViewer() {
   }
   portal.title = buildDefaultPortalConfig(portal.id).title;
   updateViewerTitle();
-  populatePortalSelect();
+  populateCategoryPicker();
   populateCrsSelect(CRS_OPTIONS);
   if (initialUrlState.crs && ol.proj.get(initialUrlState.crs)) {
     setMapProjection(initialUrlState.crs);

@@ -646,6 +646,7 @@ export function createMapController({
       [west, south, east, north],
       "EPSG:4326",
       currentCrs,
+      16,
     );
     if (!extent || extent.some((v) => !Number.isFinite(v))) return false;
     map
