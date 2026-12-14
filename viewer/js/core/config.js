@@ -52,6 +52,7 @@ const LANDING_PAGE_ROOT = "https://www.uvic.ca/pcic/data-analysis-tools/data-por
 export const DATA_CATEGORIES = [
   {
     id: "daily",
+    groupProducts: true,
     section: "Historical climate data",
     label: "Daily gridded meteorological datasets",
     href: `${LANDING_PAGE_ROOT}daily-gridded-meteorology/index.php`,
@@ -59,6 +60,7 @@ export const DATA_CATEGORIES = [
   },
   {
     id: "climatologies",
+    groupProducts: true,
     section: "Historical climate data",
     label: "Fine-scale gridded monthly climatologies",
     href: `${LANDING_PAGE_ROOT}finescale-gridded-climatologies/index.php`,
@@ -66,6 +68,7 @@ export const DATA_CATEGORIES = [
   },
   {
     id: "hydrology",
+    groupProducts: true,
     section: "Future climate and hydrologic data",
     label: "Hydrologic model output (gridded)",
     href: `${LANDING_PAGE_ROOT}hydrology-gridded/index.php`,

@@ -429,7 +429,7 @@ const menuController = createMenuController({
   },
 });
 
-const { renderMenuForGroup, populateProductPicker } = menuController;
+const { renderDatasetMenu, populateProductPicker } = menuController;
 
 let subsettingControllerPromise = null;
 
@@ -526,7 +526,7 @@ async function setActiveGroup(groupId) {
   const next = getGroupById(groupId) || groups[0];
   state.groupId = next.id;
   state.group = next;
-  await renderMenuForGroup(next);
+  await renderDatasetMenu();
 }
 
 wireEvents({

@@ -62,7 +62,7 @@
 .product-picker summary {
   display: flex;
   align-items: center;
-  min-height: 50px;
+  min-height: 38px;
   padding-block: 6px;
   padding-inline-end: 64px;
   cursor: pointer;
@@ -243,6 +243,7 @@
 .color-row input:not([type="radio"]),
 .color-row select {
   flex: 1;
+  min-width: 0;
 }
 
 .color-row input.subset-time-shake {
